@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MioForma · Launch Dashboard</title>
+<style>
+:root{--navy:#122b49;--coral:#f06b55;--bg:#f4f6f9;--ink:#172538;--muted:#697789;--line:#e4e9ef;--green:#258568}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,var(--navy),#23486b);color:white;padding:28px max(22px,calc((100% - 1180px)/2))}
+header .brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#ffb6a8;font-weight:700}h1{margin:6px 0;font-size:30px}header p{margin:0;color:#dbe5ef}
+main{max-width:1180px;margin:24px auto;padding:0 20px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+button,select,input{font:inherit}button{border:0;border-radius:9px;padding:9px 13px;background:var(--navy);color:white;cursor:pointer}button.secondary{background:white;color:var(--navy);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 14px #18324b08}
+.metric small{color:var(--muted);display:block}.metric strong{font-size:27px;color:var(--navy)}
+.panel{margin-top:16px;background:white;border:1px solid var(--line);border-radius:14px;padding:19px}.panel h2{margin:0 0 12px;font-size:19px}
+.progress{height:9px;border-radius:20px;background:#edf0f4;overflow:hidden}.progress span{display:block;height:100%;background:var(--coral);width:0}
+.phase{display:grid;grid-template-columns:120px 1fr 90px;gap:15px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.phase:last-child{border:0}
+.phase b{color:var(--navy)}.phase small{color:var(--muted)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td select,td input{padding:7px;border:1px solid var(--line);border-radius:7px;background:white;max-width:100%}.task{font-weight:600}.tag{font-size:12px;color:var(--muted)}.done{text-decoration:line-through;color:#8994a2}
+.note{color:var(--muted);font-size:13px}.split{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+input[type=number]{width:105px} .assumption{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.phase{grid-template-columns:90px 1fr}.phase small{grid-column:2}table{font-size:13px}td,th{padding:7px 4px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}h1{font-size:24px}}
+</style></head>
+<body>
+<header><div class="brand">MioForma · Dein Foto. Dein Unikat.</div><h1>What to do · Launch 01/2027</h1><p>Gemeinsame Steuerzentrale für euren schlanken Markteintritt.</p></header>
+<main>
+<div class="toolbar"><button onclick="addTask()">+ Aufgabe</button><button class="secondary" onclick="exportData()">Export JSON</button><button class="secondary" onclick="resetData()">Zurücksetzen</button><span class="note" style="align-self:center">Stand: <span id="today"></span> · Änderungen lokal gespeichert</span></div>
+<section class="grid">
+<div class="card metric"><small>Aufgaben erledigt</small><strong id="doneCount">0/0</strong><div class="progress"><span id="doneBar"></span></div></div>
+<div class="card metric"><small>Offene Aufgaben</small><strong id="openCount">0</strong><small>über alle Phasen</small></div>
+<div class="card metric"><small>Launch-Ziel</small><strong>Jan 2027</strong><small>Soft Launch, begrenzte Kapazität</small></div>
+<div class="card metric"><small>Geplante Fixkosten / Monat</small><strong id="fixedDisplay">€0</strong><small>editierbare Startannahme</small></div>
+</section>
+<section class="panel"><h2>Roadmap & Meilensteine</h2><div id="roadmap"></div></section>
+<section class="panel"><h2>Aufgaben – What to do</h2><p class="note">Status und Verantwortlichkeit könnt ihr direkt anpassen. Fälligkeiten sind Startvorschläge und jederzeit änderbar.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Aufgabe</th><th>Bereich</th><th>Verantwortlich</th><th>Fällig</th><th>Status</th></tr></thead><tbody id="tasks"></tbody></table></div></section>
+<div class="split">
+<section class="panel"><h2>Lean-Finanzplanung</h2><p class="note">Beispielannahmen ersetzen – nicht als Prognose verstehen. Ziel: Erfahrung sammeln, nicht kurzfristig maximalen Gewinn erzielen.</p>
+<div class="assumption"><label>Verkaufspreis je Auftrag (€)</label><input id="price" type="number" min="0" value="39" onchange="calc()"></div>
+<div class="assumption"><label>Material + Verpackung (€)</label><input id="variable" type="number" min="0" value="8" onchange="calc()"></div>
+<div class="assumption"><label>Versandkosten je Auftrag (€)</label><input id="shipping" type="number" min="0" value="5" onchange="calc()"></div>
+<div class="assumption"><label>Plattform-/Zahlungsgebühr je Auftrag (€)</label><input id="fees" type="number" min="0" value="2.5" step=".1" onchange="calc()"></div>
+<div class="assumption"><label>Fixkosten pro Monat (€)</label><input id="fixed" type="number" min="0" value="40" onchange="calc()"></div>
+<div class="assumption"><label>Aufträge im Monat</label><input id="orders" type="number" min="0" value="10" onchange="calc()"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+<div class="assumption"><b>Deckungsbeitrag je Auftrag</b><strong id="contribution">–</strong></div>
+<div class="assumption"><b>Monatlicher Überschuss vor Steuern & Arbeitszeit</b><strong id="profit">–</strong></div>
+<p class="note">Nicht enthalten: Anschaffung/Abschreibung des Druckers, Ausschuss, Nacharbeit, Retouren, Werbung, Arbeitszeit, Steuern und ggf. Versicherungen. Umsatzsteuerliche Behandlung separat klären.</p>
+</section>
+<section class="panel"><h2>Launch-Gates</h2><div id="gates"></div><h2 style="margin-top:20px">Lean-Prinzipien</h2><p>• Erst 1–3 Kernprodukte sauber beherrschen.<br>• Zunächst wenige Aufträge pro Woche annehmen.<br>• Jede Bestellung dokumentieren: Zeit, Material, Fehler, Feedback.<br>• Keine teuren Abos/Anzeigen ohne messbaren Nutzen.<br>• Erst automatisieren, wenn der manuelle Ablauf funktioniert.</p></section>
+</div>
+<section class="panel"><h2>Entscheidungslog</h2><textarea id="log" rows="4" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Datum – Entscheidung – Begründung – offene Punkte" oninput="save()"></textarea></section>
+<p class="note">Datenschutz: Dieses Dashboard speichert Inhalte nur im Browser auf diesem Gerät (localStorage). Es lädt keine Fotos hoch und synchronisiert keine Änderungen zwischen euch. Keine echten Kundendaten in dieses Dashboard eintragen.</p>
+</main>
+<script>
+const initial=[
+["Geschäftsmodell und Startumfang festlegen","Strategie","Beide","2026-12-09"],
+["MioForma-Namen, Marke, Domain und Social Handles prüfen","Branding","Beide","2026-12-10"],
+["Zielkunden und 3 Kernprodukte definieren","Produkte","Beide","2026-12-11"],
+["3D-Drucker-Entscheidung und Gesamtbudget finalisieren","Technik","Marcus","2026-12-12"],
+["Foto-zu-Figur Workflow mit Testbildern validieren","Produktentwicklung","Marcus","2026-12-15"],
+["Druckqualität, Material und Nachbearbeitung testen","Produktion","Beide","2026-12-17"],
+["Zeit- und Stückkosten je Produkt messen","Finanzen","Beide","2026-12-18"],
+["Verpackung und Versandmuster testen","Produktion","Sarah","2026-12-19"],
+["Rechtliche Checkliste: Gewerbe, Steuer, Impressum, Widerruf, Datenschutz","Gründung","Beide","2026-12-20"],
+["Produktbilder, Beispielgalerie und Texte erstellen","Marketing","Sarah","2026-12-21"],
+["Shop-MVP und Bestell-/Uploadprozess aufsetzen","Shop","Marcus","2026-12-27"],
+["Testbestellungen Ende-zu-Ende durchführen","Qualität","Beide","2026-12-29"],
+["Preise, Kapazitätsgrenze und Supportablauf festlegen","Betrieb","Beide","2026-12-30"],
+["Soft Launch: begrenzte Bestellmenge freischalten","Launch","Beide","2027-01-05"],
+["Erste 5–10 Aufträge auswerten und Prozess verbessern","Lernen","Beide","2027-01-31"]
+];
+let state=JSON.parse(localStorage.getItem('mioforma')||'null')||{tasks:initial.map((x,i)=>({id:i+1,name:x[0],area:x[1],owner:x[2],due:x[3],status:"Offen"})),log:""};
+const phases=[["Bis 13.12.","Grundlagen & Marke","Scope, Drucker, Produktauswahl, Namensprüfung"],["14.–20.12.","Produkt & Wirtschaftlichkeit","Muster, Qualität, Stückkosten, rechtliche Vorprüfung"],["21.–31.12.","Verkaufsfähigkeit","Shop, Inhalte, Verpackung, Testbestellungen"],["Ab 05.01.","Soft Launch","Limitierte Aufträge, Feedback, tägliche Qualitätskontrolle"]];
+function save(){state.log=document.getElementById('log').value;localStorage.setItem('mioforma',JSON.stringify(state));render()}
+function render(){
+document.getElementById('today').textContent=new Date().toLocaleDateString('de-DE');
+let done=state.tasks.filter(t=>t.status==="Erledigt").length;document.getElementById('doneCount').textContent=done+"/"+state.tasks.length;document.getElementById('openCount').textContent=state.tasks.length-done;document.getElementById('doneBar').style.width=(state.tasks.length?done/state.tasks.length*100:0)+"%";
+document.getElementById('roadmap').innerHTML=phases.map(p=>'<div class="phase"><b>'+p[0]+'</b><div><strong>'+p[1]+'</strong><br><small>'+p[2]+'</small></div><small>'+state.tasks.filter(t=>t.due<=({ "Bis 13.12.":"2026-12-13","14.–20.12.":"2026-12-20","21.–31.12.":"2026-12-31","Ab 05.01.":"2999-12-31"}[p[0]])).filter(t=>t.status==="Erledigt").length+' erledigt</small></div>').join('');
+document.getElementById('tasks').innerHTML=state.tasks.map(t=>'<tr><td class="task '+(t.status==="Erledigt"?'done':'')+'">'+esc(t.name)+'<div class="tag">'+esc(t.area)+'</div></td><td>'+esc(t.area)+'</td><td><input value="'+esc(t.owner)+'" onchange="edit('+t.id+',\'owner\',this.value)"></td><td><input type="date" value="'+t.due+'" onchange="edit('+t.id+',\'due\',this.value)"></td><td><select onchange="edit('+t.id+',\'status\',this.value)">'+["Offen","In Arbeit","Blockiert","Erledigt"].map(s=>'<option '+(t.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></td></tr>').join('');
+document.getElementById('log').value=state.log||'';document.getElementById('fixedDisplay').textContent='€'+num('fixed').toFixed(0);calc();
+let checks=[["Produktqualität","Mindestens 3 reproduzierbare Testdrucke pro Startprodukt"],["Bestellprozess","Upload, Freigabe, Zahlung und Versand im Test bestanden"],["Recht & Datenschutz","Pflichtangaben, Datenschutz- und Widerrufsprozess geprüft"],["Kapazität","Lieferzeit und maximale Wochenaufträge realistisch festgelegt"]];
+document.getElementById('gates').innerHTML=checks.map(c=>'<div class="assumption"><span><b>'+c[0]+'</b><br><small class="note">'+c[1]+'</small></span><span>□</span></div>').join('');
+}
+function edit(id,k,v){let t=state.tasks.find(x=>x.id===id);if(t){t[k]=v;save()}}
+function addTask(){let name=prompt("Neue Aufgabe:");if(!name)return;state.tasks.push({id:Date.now(),name,area:"Allgemein",owner:"Beide",due:"2026-12-31",status:"Offen"});save()}
+function num(id){return Math.max(0,Number(document.getElementById(id).value)||0)}
+function calc(){let db=num('price')-num('variable')-num('shipping')-num('fees');let profit=db*num('orders')-num('fixed');document.getElementById('contribution').textContent='€'+db.toFixed(2);document.getElementById('profit').textContent='€'+profit.toFixed(2);document.getElementById('fixedDisplay').textContent='€'+num('fixed').toFixed(0);["price","variable","shipping","fees","fixed","orders"].forEach(id=>localStorage.setItem("mf_"+id,document.getElementById(id).value))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='mioforma-projektstand.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('Alle Aufgaben und Notizen auf Startwerte zurücksetzen?')){localStorage.removeItem('mioforma');state={tasks:initial.map((x,i)=>({id:i+1,name:x[0],area:x[1],owner:x[2],due:x[3],status:"Offen"})),log:""};render()}}
+["price","variable","shipping","fees","fixed","orders"].forEach(id=>{let v=localStorage.getItem("mf_"+id);if(v!==null)document.getElementById(id).value=v});
+render();
+</script></body></html>
