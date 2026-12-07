@@ -34,7 +34,7 @@ input[type=number]{width:105px} .assumption{display:flex;justify-content:space-b
 <div class="card metric"><small>Geplante Fixkosten / Monat</small><strong id="fixedDisplay">€0</strong><small>editierbare Startannahme</small></div>
 </section>
 <section class="panel"><h2>Roadmap & Meilensteine</h2><div id="roadmap"></div></section>
-<section class="panel"><h2>Aufgaben – What to do</h2><p class="note">Status und Verantwortlichkeit könnt ihr direkt anpassen. Fälligkeiten sind Startvorschläge und jederzeit änderbar.</p>
+<section class="panel"><h2>Aufgaben – What to do</h2><p class="note">Status und Verantwortlichkeit könnt ihr direkt anpassen. Fälligkeiten sind Startvorschläge und jederzeit änderbar. Wichtig: Der 3D-Drucker steht erst ab 24.12.2026 zur Verfügung; bis einschließlich 23.12. ist deshalb ausschließlich digitale Vorbereitung eingeplant.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Aufgabe</th><th>Bereich</th><th>Verantwortlich</th><th>Fällig</th><th>Status</th></tr></thead><tbody id="tasks"></tbody></table></div></section>
 <div class="split">
 <section class="panel"><h2>Lean-Finanzplanung</h2><p class="note">Beispielannahmen ersetzen – nicht als Prognose verstehen. Ziel: Erfahrung sammeln, nicht kurzfristig maximalen Gewinn erzielen.</p>
@@ -60,12 +60,13 @@ const initial=[
 ["MioForma-Namen, Marke, Domain und Social Handles prüfen","Branding","Beide","2026-12-10"],
 ["Zielkunden und 3 Kernprodukte definieren","Produkte","Beide","2026-12-11"],
 ["3D-Drucker-Entscheidung und Gesamtbudget finalisieren","Technik","Marcus","2026-12-12"],
-["Foto-zu-Figur Workflow mit Testbildern validieren","Produktentwicklung","Marcus","2026-12-15"],
-["Druckqualität, Material und Nachbearbeitung testen","Produktion","Beide","2026-12-17"],
-["Zeit- und Stückkosten je Produkt messen","Finanzen","Beide","2026-12-18"],
-["Verpackung und Versandmuster testen","Produktion","Sarah","2026-12-19"],
+["Foto-zu-Figur Workflow digital mit Testbildern validieren","Produktentwicklung","Marcus","2026-12-18"],
+["Digitale Modelle, Vorschauen und Druckdateien vorbereiten","Produktentwicklung","Marcus","2026-12-21"],
+["Produktbilder, Beispielgalerie und Angebotstexte erstellen","Marketing","Sarah","2026-12-23"],
+["Druckqualität, Material und Nachbearbeitung testen (Drucker verfügbar ab 24.12.)","Produktion","Beide","2026-12-26"],
+["Zeit- und Stückkosten anhand realer Drucke messen","Finanzen","Beide","2026-12-28"],
+["Verpackung und Versandmuster praktisch testen","Produktion","Sarah","2026-12-29"],
 ["Rechtliche Checkliste: Gewerbe, Steuer, Impressum, Widerruf, Datenschutz","Gründung","Beide","2026-12-20"],
-["Produktbilder, Beispielgalerie und Texte erstellen","Marketing","Sarah","2026-12-21"],
 ["Shop-MVP und Bestell-/Uploadprozess aufsetzen","Shop","Marcus","2026-12-27"],
 ["Testbestellungen Ende-zu-Ende durchführen","Qualität","Beide","2026-12-29"],
 ["Preise, Kapazitätsgrenze und Supportablauf festlegen","Betrieb","Beide","2026-12-30"],
@@ -73,7 +74,7 @@ const initial=[
 ["Erste 5–10 Aufträge auswerten und Prozess verbessern","Lernen","Beide","2027-01-31"]
 ];
 let state=JSON.parse(localStorage.getItem('mioforma')||'null')||{tasks:initial.map((x,i)=>({id:i+1,name:x[0],area:x[1],owner:x[2],due:x[3],status:"Offen"})),log:""};
-const phases=[["Bis 13.12.","Grundlagen & Marke","Scope, Drucker, Produktauswahl, Namensprüfung"],["14.–20.12.","Produkt & Wirtschaftlichkeit","Muster, Qualität, Stückkosten, rechtliche Vorprüfung"],["21.–31.12.","Verkaufsfähigkeit","Shop, Inhalte, Verpackung, Testbestellungen"],["Ab 05.01.","Soft Launch","Limitierte Aufträge, Feedback, tägliche Qualitätskontrolle"]];
+const phases=[["Bis 13.12.","Grundlagen & Marke","Geschäftsmodell, Markenprüfung, Kernprodukte und Druckerentscheidung"],["14.–23.12.","Digitale Vorbereitung","Workflow, 3D-Modelle, Druckdateien, Produktbilder, Texte und rechtliche Vorprüfung – ohne physische Drucktests"],["24.–31.12.","Produktion & Verkaufsfähigkeit","Ab Druckerverfügbarkeit: Material-/Qualitätstests, Stückkosten, Verpackung, Shop und Ende-zu-Ende-Test"],["Ab 05.01.","Soft Launch","Limitierte Aufträge, Feedback und tägliche Qualitätskontrolle"]];
 function save(){state.log=document.getElementById('log').value;localStorage.setItem('mioforma',JSON.stringify(state));render()}
 function render(){
 document.getElementById('today').textContent=new Date().toLocaleDateString('de-DE');
