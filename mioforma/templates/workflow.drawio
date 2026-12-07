@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-07T08:00:00.000Z" agent="MioForma" version="24.7.17" type="device">
+  <diagram id="mioforma-order-flow" name="Order Workflow">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Kundenanfrage / Foto-Upload" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="80" y="100" width="190" height="60" as="geometry"/></mxCell>
+        <mxCell id="3" value="Foto prüfen &amp; Anforderungen klären" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="340" y="100" width="190" height="60" as="geometry"/></mxCell>
+        <mxCell id="4" value="3D-Modell erstellen" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="600" y="100" width="170" height="60" as="geometry"/></mxCell>
+        <mxCell id="5" value="Digitale Vorschau &amp; Kundenfreigabe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="830" y="100" width="210" height="60" as="geometry"/></mxCell>
+        <mxCell id="6" value="Drucken &amp; nachbearbeiten" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="830" y="250" width="210" height="60" as="geometry"/></mxCell>
+        <mxCell id="7" value="Qualitätsprüfung" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="570" y="250" width="180" height="60" as="geometry"/></mxCell>
+        <mxCell id="8" value="Verpacken &amp; versenden" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="300" y="250" width="190" height="60" as="geometry"/></mxCell>
+        <mxCell id="9" value="Feedback &amp; Dokumentation" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="80" y="250" width="170" height="60" as="geometry"/></mxCell>
+        <mxCell id="10" edge="1" parent="1" source="2" target="3" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="11" edge="1" parent="1" source="3" target="4" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="12" edge="1" parent="1" source="4" target="5" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="13" edge="1" parent="1" source="5" target="6" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="14" edge="1" parent="1" source="6" target="7" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="15" edge="1" parent="1" source="7" target="8" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="16" edge="1" parent="1" source="8" target="9" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
