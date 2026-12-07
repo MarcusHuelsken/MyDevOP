@@ -24,13 +24,13 @@ input[type=number]{width:105px} .assumption{display:flex;justify-content:space-b
 @media(max-width:480px){.grid{grid-template-columns:1fr 1fr}h1{font-size:24px}}
 </style></head>
 <body>
-<header><div class="brand">MioForma · Dein Foto. Dein Unikat.</div><h1>What to do · Launch 01/2027</h1><p>Gemeinsame Steuerzentrale für euren schlanken Markteintritt.</p></header>
+<header><div class="brand">MioForma · Dein Foto. Dein Unikat.</div><h1>What to do · Launch 01/2027</h1><p>Drucker verfügbar ab 24.12.2026 · Soft Launch frühestens ab 15.01.2027.</p></header>
 <main>
 <div class="toolbar"><button onclick="addTask()">+ Aufgabe</button><button class="secondary" onclick="exportData()">Export JSON</button><button class="secondary" onclick="resetData()">Zurücksetzen</button><span class="note" style="align-self:center">Stand: <span id="today"></span> · Änderungen lokal gespeichert</span></div>
 <section class="grid">
 <div class="card metric"><small>Aufgaben erledigt</small><strong id="doneCount">0/0</strong><div class="progress"><span id="doneBar"></span></div></div>
 <div class="card metric"><small>Offene Aufgaben</small><strong id="openCount">0</strong><small>über alle Phasen</small></div>
-<div class="card metric"><small>Launch-Ziel</small><strong>Jan 2027</strong><small>Soft Launch, begrenzte Kapazität</small></div>
+<div class="card metric"><small>Launch-Ziel</small><strong>Jan 2027</strong><small>Ziel: ab 15.01.2027, abhängig von Tests</small></div>
 <div class="card metric"><small>Geplante Fixkosten / Monat</small><strong id="fixedDisplay">€0</strong><small>editierbare Startannahme</small></div>
 </section>
 <section class="panel"><h2>Roadmap & Meilensteine</h2><div id="roadmap"></div></section>
@@ -49,39 +49,44 @@ input[type=number]{width:105px} .assumption{display:flex;justify-content:space-b
 <div class="assumption"><b>Monatlicher Überschuss vor Steuern & Arbeitszeit</b><strong id="profit">–</strong></div>
 <p class="note">Nicht enthalten: Anschaffung/Abschreibung des Druckers, Ausschuss, Nacharbeit, Retouren, Werbung, Arbeitszeit, Steuern und ggf. Versicherungen. Umsatzsteuerliche Behandlung separat klären.</p>
 </section>
-<section class="panel"><h2>Launch-Gates</h2><div id="gates"></div><h2 style="margin-top:20px">Lean-Prinzipien</h2><p>• Erst 1–3 Kernprodukte sauber beherrschen.<br>• Zunächst wenige Aufträge pro Woche annehmen.<br>• Jede Bestellung dokumentieren: Zeit, Material, Fehler, Feedback.<br>• Keine teuren Abos/Anzeigen ohne messbaren Nutzen.<br>• Erst automatisieren, wenn der manuelle Ablauf funktioniert.</p></section>
+<section class="panel"><h2>Launch-Gates</h2><div id="gates"></div><h2 style="margin-top:20px">Lean-Prinzipien</h2><p>• Vor dem 24.12. keine physischen Drucktests einplanen.<br>• Erst 1–3 Kernprodukte sauber beherrschen.<br>• Zunächst wenige Aufträge pro Woche annehmen.<br>• Jede Bestellung dokumentieren: Zeit, Material, Fehler, Feedback.<br>• Keine teuren Abos/Anzeigen ohne messbaren Nutzen.<br>• Erst automatisieren, wenn der manuelle Ablauf funktioniert.</p></section>
 </div>
 <section class="panel"><h2>Entscheidungslog</h2><textarea id="log" rows="4" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Datum – Entscheidung – Begründung – offene Punkte" oninput="save()"></textarea></section>
 <p class="note">Datenschutz: Dieses Dashboard speichert Inhalte nur im Browser auf diesem Gerät (localStorage). Es lädt keine Fotos hoch und synchronisiert keine Änderungen zwischen euch. Keine echten Kundendaten in dieses Dashboard eintragen.</p>
 </main>
 <script>
 const initial=[
-["Geschäftsmodell und Startumfang festlegen","Strategie","Beide","2026-12-09"],
-["MioForma-Namen, Marke, Domain und Social Handles prüfen","Branding","Beide","2026-12-10"],
-["Zielkunden und 3 Kernprodukte definieren","Produkte","Beide","2026-12-11"],
-["3D-Drucker-Entscheidung und Gesamtbudget finalisieren","Technik","Marcus","2026-12-12"],
-["Foto-zu-Figur Workflow mit Testbildern validieren","Produktentwicklung","Marcus","2026-12-15"],
-["Druckqualität, Material und Nachbearbeitung testen","Produktion","Beide","2026-12-17"],
-["Zeit- und Stückkosten je Produkt messen","Finanzen","Beide","2026-12-18"],
-["Verpackung und Versandmuster testen","Produktion","Sarah","2026-12-19"],
-["Rechtliche Checkliste: Gewerbe, Steuer, Impressum, Widerruf, Datenschutz","Gründung","Beide","2026-12-20"],
-["Produktbilder, Beispielgalerie und Texte erstellen","Marketing","Sarah","2026-12-21"],
-["Shop-MVP und Bestell-/Uploadprozess aufsetzen","Shop","Marcus","2026-12-27"],
-["Testbestellungen Ende-zu-Ende durchführen","Qualität","Beide","2026-12-29"],
-["Preise, Kapazitätsgrenze und Supportablauf festlegen","Betrieb","Beide","2026-12-30"],
-["Soft Launch: begrenzte Bestellmenge freischalten","Launch","Beide","2027-01-05"],
+["Geschäftsmodell, Zielgruppe und Startumfang festlegen","Strategie","Beide","2026-12-09"],
+["MioForma-Namen, Marke, Domain und Social Handles prüfen","Branding","Beide","2026-12-11"],
+["1–3 Startprodukte und Individualisierungsoptionen definieren","Produkte","Beide","2026-12-12"],
+["Drucker-Lieferumfang, Zubehör, Filamente und Budget bestätigen","Technik","Marcus","2026-12-14"],
+["Foto-zu-3D-Workflow und geeignete Software recherchieren","Produktentwicklung","Marcus","2026-12-16"],
+["Modellierungs- und Kundenfreigabeprozess als Ablauf entwerfen","Produktentwicklung","Beide","2026-12-18"],
+["Rechtliche Grundlagen vorbereiten: Gewerbe, Steuer, Impressum, Datenschutz, Widerruf","Gründung","Beide","2026-12-19"],
+["Shop-Struktur, Produkttexte und Upload-Anforderungen vorbereiten","Shop","Marcus","2026-12-21"],
+["Verpackung, Versandoptionen und Lieferanten vergleichen","Produktion","Sarah","2026-12-22"],
+["Drucker am 24.12. entgegennehmen und Lieferumfang prüfen","Technik","Beide","2026-12-24"],
+["Drucker aufbauen, Firmware prüfen und Grundkalibrierung durchführen","Produktion","Marcus","2026-12-26"],
+["Material-, Druckprofil- und Maßhaltigkeitstests durchführen","Produktion","Beide","2026-12-28"],
+["Erste 1–3 Produktprototypen drucken und nachbearbeiten","Produkte","Beide","2026-12-30"],
+["Druckzeit, Materialverbrauch, Ausschuss und Stückkosten messen","Finanzen","Beide","2027-01-03"],
+["Produktfotos, Beispielgalerie und Verpackungstest erstellen","Marketing","Sarah","2027-01-05"],
+["Shop-MVP und Bestell-/Foto-Uploadprozess fertigstellen","Shop","Marcus","2027-01-07"],
+["Testbestellung vom Foto-Upload bis zum Versand simulieren","Qualität","Beide","2027-01-10"],
+["Preise, Lieferzeiten und maximale Startkapazität festlegen","Betrieb","Beide","2027-01-12"],
+["Soft Launch – nur nach bestandenen Qualitäts- und Recht-Checks","Launch","Beide","2027-01-15"],
 ["Erste 5–10 Aufträge auswerten und Prozess verbessern","Lernen","Beide","2027-01-31"]
 ];
 let state=JSON.parse(localStorage.getItem('mioforma')||'null')||{tasks:initial.map((x,i)=>({id:i+1,name:x[0],area:x[1],owner:x[2],due:x[3],status:"Offen"})),log:""};
-const phases=[["Bis 13.12.","Grundlagen & Marke","Scope, Drucker, Produktauswahl, Namensprüfung"],["14.–20.12.","Produkt & Wirtschaftlichkeit","Muster, Qualität, Stückkosten, rechtliche Vorprüfung"],["21.–31.12.","Verkaufsfähigkeit","Shop, Inhalte, Verpackung, Testbestellungen"],["Ab 05.01.","Soft Launch","Limitierte Aufträge, Feedback, tägliche Qualitätskontrolle"]];
+const phases=[["07.–13.12.","Konzept & Marke","Zielgruppe, Startprodukte, Name und Budget"],["14.–23.12.","Vorbereitung ohne Drucker","Workflows, Shop, Recht, Verpackung und Software"],["24.–31.12.","Drucker & Prototypen","Aufbau ab 24.12., Kalibrierung und erste Muster"],["01.–14.01.","Validierung","Stückkosten, Produktfotos, Shop- und Bestelltests"],["Ab 15.01.","Bedingter Soft Launch","Kleine Auftragszahl – nur bei bestandenen Launch-Gates"]];
 function save(){state.log=document.getElementById('log').value;localStorage.setItem('mioforma',JSON.stringify(state));render()}
 function render(){
 document.getElementById('today').textContent=new Date().toLocaleDateString('de-DE');
 let done=state.tasks.filter(t=>t.status==="Erledigt").length;document.getElementById('doneCount').textContent=done+"/"+state.tasks.length;document.getElementById('openCount').textContent=state.tasks.length-done;document.getElementById('doneBar').style.width=(state.tasks.length?done/state.tasks.length*100:0)+"%";
-document.getElementById('roadmap').innerHTML=phases.map(p=>'<div class="phase"><b>'+p[0]+'</b><div><strong>'+p[1]+'</strong><br><small>'+p[2]+'</small></div><small>'+state.tasks.filter(t=>t.due<=({ "Bis 13.12.":"2026-12-13","14.–20.12.":"2026-12-20","21.–31.12.":"2026-12-31","Ab 05.01.":"2999-12-31"}[p[0]])).filter(t=>t.status==="Erledigt").length+' erledigt</small></div>').join('');
+document.getElementById('roadmap').innerHTML=phases.map((p,i)=>{const bounds=[["2026-12-07","2026-12-13"],["2026-12-14","2026-12-23"],["2026-12-24","2026-12-31"],["2027-01-01","2027-01-14"],["2027-01-15","2027-12-31"]][i];return '<div class="phase"><b>'+p[0]+'</b><div><strong>'+p[1]+'</strong><br><small>'+p[2]+'</small></div><small>'+state.tasks.filter(t=>t.due>=bounds[0]&&t.due<=bounds[1]&&t.status==="Erledigt").length+' erledigt</small></div>'}).join('');
 document.getElementById('tasks').innerHTML=state.tasks.map(t=>'<tr><td class="task '+(t.status==="Erledigt"?'done':'')+'">'+esc(t.name)+'<div class="tag">'+esc(t.area)+'</div></td><td>'+esc(t.area)+'</td><td><input value="'+esc(t.owner)+'" onchange="edit('+t.id+',\'owner\',this.value)"></td><td><input type="date" value="'+t.due+'" onchange="edit('+t.id+',\'due\',this.value)"></td><td><select onchange="edit('+t.id+',\'status\',this.value)">'+["Offen","In Arbeit","Blockiert","Erledigt"].map(s=>'<option '+(t.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></td></tr>').join('');
 document.getElementById('log').value=state.log||'';document.getElementById('fixedDisplay').textContent='€'+num('fixed').toFixed(0);calc();
-let checks=[["Produktqualität","Mindestens 3 reproduzierbare Testdrucke pro Startprodukt"],["Bestellprozess","Upload, Freigabe, Zahlung und Versand im Test bestanden"],["Recht & Datenschutz","Pflichtangaben, Datenschutz- und Widerrufsprozess geprüft"],["Kapazität","Lieferzeit und maximale Wochenaufträge realistisch festgelegt"]];
+let checks=[["Produktqualität","Nach Druckeraufbau mindestens 3 reproduzierbare Testdrucke je Startprodukt"],["Bestellprozess","Upload, Freigabe, Zahlung und Versand im Test bestanden"],["Recht & Datenschutz","Pflichtangaben, Datenschutz- und Widerrufsprozess geprüft"],["Kapazität","Lieferzeit und maximale Wochenaufträge realistisch festgelegt"]];
 document.getElementById('gates').innerHTML=checks.map(c=>'<div class="assumption"><span><b>'+c[0]+'</b><br><small class="note">'+c[1]+'</small></span><span>□</span></div>').join('');
 }
 function edit(id,k,v){let t=state.tasks.find(x=>x.id===id);if(t){t[k]=v;save()}}
