@@ -1,0 +1,15 @@
+product: <produkt-slug>
+version: 0.1.0
+updated: YYYY-MM-DD
+status: concept
+assets:
+  source_blend: 3d/source.blend
+  source_script: 3d/source.py
+  manufacturing_3mf: manufacturing/<produkt-slug>.3mf
+  manufacturing_stl: manufacturing/<produkt-slug>.stl
+  preview_png: preview/hero.png
+  shop_images:
+    - media/hero.webp
+    - media/detail-01.webp
+  listing_markdown: listing.md
+  quality_report: quality/quality-check.md
