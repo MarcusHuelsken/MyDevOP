@@ -77,7 +77,13 @@ const initial=[
 ["Soft Launch – nur nach bestandenen Qualitäts- und Recht-Checks","Launch","Beide","2027-01-15"],
 ["Erste 5–10 Aufträge auswerten und Prozess verbessern","Lernen","Beide","2027-01-31"]
 ];
-let state=JSON.parse(localStorage.getItem('mioforma')||'null')||{tasks:initial.map((x,i)=>({id:i+1,name:x[0],area:x[1],owner:x[2],due:x[3],status:"Offen"})),log:""};
+let stored=JSON.parse(localStorage.getItem('mioforma')||'null');
+let state=stored||{version:2,tasks:initial.map((x,i)=>({id:i+1,name:x[0],area:x[1],owner:x[2],due:x[3],status:"Offen"})),log:""};
+if(!state.version||state.version<2){
+ const previous=state;
+ state={version:2,tasks:initial.map((x,i)=>({id:i+1,name:x[0],area:x[1],owner:x[2],due:x[3],status:(previous.tasks||[]).find(t=>t.name===x[0])?.status||"Offen"})),log:previous.log||""};
+ localStorage.setItem('mioforma',JSON.stringify(state));
+}
 const phases=[["07.–13.12.","Konzept & Marke","Zielgruppe, Startprodukte, Name und Budget"],["14.–23.12.","Vorbereitung ohne Drucker","Workflows, Shop, Recht, Verpackung und Software"],["24.–31.12.","Drucker & Prototypen","Aufbau ab 24.12., Kalibrierung und erste Muster"],["01.–14.01.","Validierung","Stückkosten, Produktfotos, Shop- und Bestelltests"],["Ab 15.01.","Bedingter Soft Launch","Kleine Auftragszahl – nur bei bestandenen Launch-Gates"]];
 function save(){state.log=document.getElementById('log').value;localStorage.setItem('mioforma',JSON.stringify(state));render()}
 function render(){
